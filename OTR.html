@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTR जमा करने हेतु आवश्यक सूचना | UHS B.A. Basha Litiyahi</title>
+<style>
+:root{--navy:#172554;--blue:#1d4ed8;--light:#eff6ff;--red:#b91c1c;--green:#166534;--ink:#172033;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;text-align:center;padding:28px 16px}
+header h1{margin:0;font-size:clamp(22px,4vw,34px)}
+header p{margin:8px 0 0;font-size:15px}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+.notice{background:white;border-left:5px solid #eab308;padding:18px 20px;border-radius:10px;box-shadow:0 3px 14px #0f172a12}
+.notice h2{margin:0 0 8px;color:var(--red);font-size:22px}
+.notice p{margin:8px 0}
+.highlight{font-weight:700;color:#991b1b}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{background:white;border-radius:10px;padding:12px 18px;box-shadow:0 2px 10px #0f172a10;flex:1;min-width:160px}
+.stat strong{display:block;font-size:25px;color:var(--blue)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input{flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{border:0;border-radius:8px;padding:11px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.print{background:var(--green)}
+.section{background:white;margin:20px 0;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #0f172a10}
+.section h2{margin:0;padding:15px 18px;background:var(--navy);color:white;font-size:21px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0}
+th{background:#dbeafe;color:#172554;position:sticky;top:0}
+tbody tr:nth-child(even){background:#f8fafc}
+tbody tr:hover{background:#fef9c3}
+td:first-child,th:first-child{text-align:center;width:70px}
+footer{text-align:center;padding:22px 12px;color:var(--muted);font-size:14px}
+@media print{body{background:white}.toolbar,input,button{display:none!important}main{max-width:none;margin:0}.section,.notice,.stat{box-shadow:none}header{background:#fff;color:#000;border-bottom:2px solid #000}.section h2{background:#eee;color:#000}th{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>बमभोला आवासीय उत्क्रमित उच्च माध्यमिक विद्यालय</h1>
+  <p>बसहा , लिटियाही | प्रखंड – पिपरा | जिला – सुपौल, बिहार</p>
+  <p><strong>OTR (One Time Registration) जमा करने हेतु आवश्यक सूचना</strong></p>
+</header>
+<main>
+  <section class="notice">
+    <h2>अति आवश्यक सूचना</h2>
+    <p>कक्षा 9वीं एवं 10वीं के निम्नलिखित विद्यार्थियों का OTR (One Time Registration) विद्यालय के अभिलेख के अनुसार अभी तक जमा/पूर्ण नहीं हुआ है। संबंधित सभी विद्यार्थियों को निर्देशित किया जाता है कि वे <span class="highlight">यथाशीघ्र अपना OTR पूर्ण कर उसकी जानकारी/प्रमाण विद्यालय में जमा करें।</span></p>
+    <p>OTR विद्यार्थियों की पहचान एवं सरकारी योजनाओं से संबंधित प्रक्रियाओं के लिए महत्वपूर्ण है। भविष्य में छात्रवृत्ति तथा अन्य शैक्षणिक एवं सरकारी लाभ प्राप्त करने में इसकी आवश्यकता हो सकती है। इसलिए सभी विद्यार्थी इस कार्य को गंभीरता से लें और समय पर पूरा करें।</p>
+    <p><strong>विशेष निर्देश:</strong> सूची में अपना नाम देखकर संबंधित विद्यार्थी अपने अभिभावक के साथ विद्यालय से संपर्क करें। किसी प्रकार की समस्या होने पर विद्यालय में जानकारी दें।</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong>41</strong>कक्षा 10वीं के विद्यार्थी</div>
+    <div class="stat"><strong>24</strong>कक्षा 9वीं के विद्यार्थी</div>
+    <div class="stat"><strong>65</strong>कुल विद्यार्थी</div>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="विद्यार्थी या पिता का नाम खोजें..." oninput="filterRows()">
+    <button class="print" onclick="window.print()">सूची प्रिंट करें</button>
+  </div>
+
+  <section class="section">
+    <h2>कक्षा 10वीं – OTR जमा नहीं करने वाले विद्यार्थियों की सूची</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>क्रम संख्या</th><th>विद्यार्थी का नाम</th><th>पिता का नाम</th></tr></thead>
+      <tbody><tr><td>3</td><td>ADITYA KUMAR</td><td>RAVINDER YADAV</td></tr>
+<tr><td>5</td><td>AMIT KUMAR</td><td>SUBHASH SAH</td></tr>
+<tr><td>7</td><td>ANAND KUMAR</td><td>PRAMANAND SHARMA</td></tr>
+<tr><td>10</td><td>ANJALI KUMARI</td><td>BIDYANAND SHARMA</td></tr>
+<tr><td>12</td><td>ANU KUMARI</td><td>KISHOR PASWAN</td></tr>
+<tr><td>14</td><td>ANVARUL SAFI</td><td>AMIR SAFI</td></tr>
+<tr><td>17</td><td>ARTI KUMARI</td><td>DILIP ROY</td></tr>
+<tr><td>18</td><td>ASHA KUMARI</td><td>VILLA DAS</td></tr>
+<tr><td>23</td><td>BALAK KUMAR</td><td>ANMOL SHARMA</td></tr>
+<tr><td>30</td><td>DEEPAK KUMAR</td><td>PRAMOD PASWAN</td></tr>
+<tr><td>31</td><td>DILKHUSH KUMAR</td><td>ARUN ROY</td></tr>
+<tr><td>34</td><td>GHANSHI KUMAR</td><td>SHANKAR MANDAL</td></tr>
+<tr><td>37</td><td>GURIYA PRAVEEN</td><td>MD JABBIR</td></tr>
+<tr><td>41</td><td>JITENDRA KUMAR</td><td>MUNNA PASWAN</td></tr>
+<tr><td>46</td><td>KAJAL KUMARI</td><td>PRAMOD SHARMA</td></tr>
+<tr><td>47</td><td>KAJAL KUMARI</td><td>VINOD SHARMA</td></tr>
+<tr><td>50</td><td>KARAN KUMAR</td><td>VINOD MANDAL</td></tr>
+<tr><td>51</td><td>KESHAV KUMAR</td><td>SUNDAR SHARMA</td></tr>
+<tr><td>55</td><td>LALAN KUMAR</td><td>SIKENDAR SHARMA</td></tr>
+<tr><td>57</td><td>LAXMI KUMARI</td><td>BECHAN THAKUR</td></tr>
+<tr><td>65</td><td>MANJU KUMARI</td><td>BABLU SHARMA</td></tr>
+<tr><td>69</td><td>MD PRABEJ</td><td>MD ISAHAK MANSURI</td></tr>
+<tr><td>74</td><td>NILU KUMARI</td><td>DUKHI RAM</td></tr>
+<tr><td>76</td><td>NITISH KUMAR</td><td>CHANDRASEKHAR MISHRA</td></tr>
+<tr><td>80</td><td>OMPRAKASH KUMAR</td><td>LALO RAM</td></tr>
+<tr><td>83</td><td>PRABHASH KUMAR</td><td>HARINANDAN RAM</td></tr>
+<tr><td>87</td><td>PRINSH KUMAR</td><td>RAVINDRA KUMAR</td></tr>
+<tr><td>88</td><td>PRITAM KUMAR</td><td>BALRAM RAM</td></tr>
+<tr><td>89</td><td>PRITAM KUMAR</td><td>SUBHASH SHARMA</td></tr>
+<tr><td>90</td><td>PRITI KUMARI</td><td>PRAMOD KUMAR</td></tr>
+<tr><td>94</td><td>RADHE KUMAR</td><td>SHAMBHU SHARMA</td></tr>
+<tr><td>100</td><td>RAJESH KUMAR</td><td>MANTU SHARMA</td></tr>
+<tr><td>106</td><td>RAUSHAN KUMAR</td><td>RAJNANDAN PRASAD</td></tr>
+<tr><td>113</td><td>ROHIT KUMAR</td><td>VIVEK MANDAL</td></tr>
+<tr><td>121</td><td>SATISH KUMAR</td><td>LALIT SHARMA</td></tr>
+<tr><td>128</td><td>SHANKAR KUMAR</td><td>SULENDRA SHARMA</td></tr>
+<tr><td>129</td><td>SHAVANA KHATOON</td><td>MD JAHIR</td></tr>
+<tr><td>132</td><td>SHIVAM KUMAR</td><td>VASUDEV MANDAL</td></tr>
+<tr><td>134</td><td>SHIVANI BHARTI</td><td>RAJESH PD MANDAL</td></tr>
+<tr><td>137</td><td>SONI KUMARI</td><td>YOGI SHARMA</td></tr>
+<tr><td>139</td><td>SONI KUMARI</td><td>PAEMESHWARI SHARMA</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <h2>कक्षा 9वीं – OTR जमा नहीं करने वाले विद्यार्थियों की सूची</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>क्रम संख्या</th><th>विद्यार्थी का नाम</th><th>पिता का नाम</th></tr></thead>
+      <tbody><tr><td>22</td><td>ASHISH KUMAR</td><td>SHYAM KISHOR PASWAN</td></tr>
+<tr><td>27</td><td>CHANDANI KUMARI</td><td>GANESH YADAV</td></tr>
+<tr><td>33</td><td>DILKHUSH KUMAR</td><td>VIJENDAR MUKHIYA</td></tr>
+<tr><td>37</td><td>DIPAK KUMAR</td><td>RAMESHWAR YADAV</td></tr>
+<tr><td>43</td><td>KAVITA KUMARI</td><td>ARVIND PASWAN</td></tr>
+<tr><td>47</td><td>MANISH KUMAR</td><td>GOVIND KUMAR SHRMA</td></tr>
+<tr><td>49</td><td>MANISHA KUMARI</td><td>RINKU DEVI</td></tr>
+<tr><td>53</td><td>MIHIR KUMAR</td><td>AMOL KUMAR JHA</td></tr>
+<tr><td>54</td><td>MOHAMMAD AFTAB</td><td>MOHAMMAD JUVER</td></tr>
+<tr><td>55</td><td>MOHAMMAD ARIF</td><td>MD FIROJ</td></tr>
+<tr><td>56</td><td>MOHAMMAD ASHRAF</td><td>MD ISHAHAK</td></tr>
+<tr><td>67</td><td>PANKAJ KUMAR</td><td>ASHOK SAH</td></tr>
+<tr><td>68</td><td>PAWAN KUMAR</td><td>RAMDEV YADAV</td></tr>
+<tr><td>75</td><td>PURNIMA KUMARI</td><td>RAMJI SAH</td></tr>
+<tr><td>78</td><td>RAHUL KUMAR</td><td>MANOJ PASWAN</td></tr>
+<tr><td>80</td><td>RAJ KUMAR</td><td>DILIP SHARMA</td></tr>
+<tr><td>82</td><td>RAJEEV KUMAR</td><td>PAPPU SAH</td></tr>
+<tr><td>83</td><td>RAJESH KUMAR</td><td>BABLU SHARMA</td></tr>
+<tr><td>84</td><td>RAJU KUMAR</td><td>CHANDAN KUMAR SHARMA</td></tr>
+<tr><td>88</td><td>RAUNAK KUMAR</td><td>SRIVASTAVA KUMAR</td></tr>
+<tr><td>99</td><td>SATYAM KUMAR</td><td>BRAHAMDEV YADAV</td></tr>
+<tr><td>100</td><td>SAURAV KUMAR</td><td>BAMBHOLA SUTIHAR</td></tr>
+<tr><td>102</td><td>SHIVAM KUMAR</td><td>SANJAY MANDAL</td></tr>
+<tr><td>105</td><td>SONI KUMARI</td><td>ASHOK RAY</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+<footer>विद्यालय प्रशासन(कंप्यूटर विज्ञान) | विद्यार्थियों से अनुरोध है कि OTR का कार्य शीघ्र पूर्ण करें।<br><strong>Prepared by ~ Ravi Kant, Computer Science</strong></footer>
+<script>
+function filterRows(){
+  const q=document.getElementById('search').value.toLowerCase().trim();
+  document.querySelectorAll('tbody tr').forEach(row=>{
+    row.style.display=row.innerText.toLowerCase().includes(q)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
