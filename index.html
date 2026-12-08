@@ -3,1211 +3,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kant Computer | Computer Science Learning</title>
-
+<meta name="theme-color" content="#101d3b">
+<title>KantComputer | Computer Science Learning</title>
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    font-family:"Segoe UI", Arial, sans-serif;
-    background:#f5f7ff;
-    color:#172033;
-    overflow-x:hidden;
-}
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    background:rgba(10,18,45,0.96);
-    backdrop-filter:blur(12px);
-    padding:14px 6%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    box-shadow:0 5px 25px rgba(0,0,0,0.15);
-}
-
-.logo{
-    color:white;
-    text-decoration:none;
-    font-size:25px;
-    font-weight:800;
-    letter-spacing:.5px;
-}
-
-.logo span{
-    color:#7dd3fc;
-}
-
-.nav-links{
-    display:flex;
-    gap:8px;
-    list-style:none;
-}
-
-.nav-links a{
-    color:#e5e7eb;
-    text-decoration:none;
-    padding:9px 15px;
-    border-radius:20px;
-    font-weight:600;
-    transition:.25s;
-}
-
-.nav-links a:hover{
-    background:#2563eb;
-    color:white;
-}
-
-.menu-btn{
-    display:none;
-    color:white;
-    font-size:27px;
-    cursor:pointer;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero{
-    min-height:650px;
-    position:relative;
-    display:flex;
-    align-items:center;
-    padding:70px 6%;
-    overflow:hidden;
-    background:
-        radial-gradient(circle at 85% 20%,rgba(56,189,248,.28),transparent 25%),
-        radial-gradient(circle at 10% 80%,rgba(99,102,241,.30),transparent 28%),
-        linear-gradient(135deg,#071329,#172554 55%,#312e81);
-}
-
-.hero::before{
-    content:"";
-    position:absolute;
-    width:450px;
-    height:450px;
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:50%;
-    right:-120px;
-    top:-120px;
-}
-
-.hero-content{
-    max-width:680px;
-    color:white;
-    position:relative;
-    z-index:2;
-}
-
-.badge{
-    display:inline-block;
-    background:rgba(125,211,252,.12);
-    border:1px solid rgba(125,211,252,.35);
-    color:#bae6fd;
-    padding:8px 15px;
-    border-radius:30px;
-    font-size:14px;
-    font-weight:700;
-    margin-bottom:18px;
-}
-
-.hero h1{
-    font-size:clamp(46px,7vw,82px);
-    line-height:1;
-    margin-bottom:20px;
-    letter-spacing:-2px;
-}
-
-.hero h1 span{
-    color:#7dd3fc;
-}
-
-.hero p{
-    font-size:19px;
-    line-height:1.7;
-    color:#dbeafe;
-    margin-bottom:30px;
-}
-
-.hero-buttons{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    display:inline-block;
-    text-decoration:none;
-    padding:13px 23px;
-    border-radius:30px;
-    font-weight:700;
-    transition:.3s;
-}
-
-.btn-primary{
-    background:#38bdf8;
-    color:#082f49;
-}
-
-.btn-primary:hover{
-    transform:translateY(-3px);
-    box-shadow:0 10px 25px rgba(56,189,248,.3);
-}
-
-.btn-outline{
-    color:white;
-    border:1px solid rgba(255,255,255,.35);
-}
-
-.btn-outline:hover{
-    background:white;
-    color:#172554;
-}
-
-/* PHOTO */
-
-.hero-photo{
-    position:absolute;
-    right:6%;
-    bottom:0;
-    width:min(40vw,510px);
-    z-index:2;
-}
-
-.photo-frame{
-    position:relative;
-    border-radius:28px 28px 0 0;
-    overflow:hidden;
-    box-shadow:0 25px 60px rgba(0,0,0,.35);
-    border:5px solid rgba(255,255,255,.14);
-}
-
-.photo-frame img{
-    width:100%;
-    display:block;
-}
-
-/* =========================
-   SECTION
-========================= */
-
-.section{
-    padding:75px 6%;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:42px;
-}
-
-.section-title h2{
-    font-size:35px;
-    color:#172554;
-    margin-bottom:10px;
-}
-
-.section-title p{
-    color:#64748b;
-}
-
-/* =========================
-   MCQ CARDS
-========================= */
-
-.mcq-grid{
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:18px;
-}
-
-.mcq-card{
-    background:white;
-    border-radius:20px;
-    padding:27px 18px;
-    text-align:center;
-    text-decoration:none;
-    color:#172033;
-    box-shadow:0 8px 28px rgba(30,41,59,.08);
-    border:1px solid #e2e8f0;
-    transition:.3s;
-    position:relative;
-    overflow:hidden;
-}
-
-.mcq-card::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:0;
-    width:100%;
-    height:4px;
-    background:linear-gradient(90deg,#2563eb,#7c3aed,#06b6d4);
-}
-
-.mcq-card:hover{
-    transform:translateY(-9px);
-    box-shadow:0 18px 35px rgba(37,99,235,.16);
-}
-
-.mcq-icon{
-    font-size:38px;
-    margin-bottom:12px;
-}
-
-.mcq-card h3{
-    color:#1d4ed8;
-    margin-bottom:7px;
-}
-
-.mcq-card p{
-    font-size:13px;
-    color:#64748b;
-}
-
-/* =========================
-   INTRO
-========================= */
-
-.intro{
-    background:white;
-}
-
-.intro-container{
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:45px;
-    align-items:center;
-}
-
-.intro-text h2{
-    font-size:34px;
-    color:#172554;
-    margin-bottom:18px;
-}
-
-.intro-text p{
-    color:#475569;
-    line-height:1.9;
-    font-size:16px;
-}
-
-.qualification-box{
-    background:linear-gradient(135deg,#eef2ff,#f0f9ff);
-    border-radius:22px;
-    padding:28px;
-    border:1px solid #dbeafe;
-}
-
-.qualification-box h3{
-    color:#1e3a8a;
-    margin-bottom:18px;
-}
-
-.qualification{
-    padding:14px 0;
-    border-bottom:1px solid #dbeafe;
-}
-
-.qualification:last-child{
-    border-bottom:none;
-}
-
-.qualification strong{
-    display:block;
-    color:#172554;
-    margin-bottom:4px;
-}
-
-.qualification span{
-    color:#64748b;
-    font-size:14px;
-}
-
-/* =========================
-   FEATURES
-========================= */
-
-.feature-grid{
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.feature{
-    background:white;
-    border-radius:18px;
-    padding:28px;
-    box-shadow:0 6px 22px rgba(15,23,42,.06);
-}
-
-.feature-icon{
-    font-size:34px;
-    margin-bottom:14px;
-}
-
-.feature h3{
-    color:#1e3a8a;
-    margin-bottom:8px;
-}
-
-.feature p{
-    color:#64748b;
-    line-height:1.6;
-    font-size:14px;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
-    background:#081126;
-    color:white;
-    padding:40px 6% 22px;
-    text-align:center;
-}
-
-footer h2{
-    margin-bottom:8px;
-}
-
-footer p{
-    color:#94a3b8;
-}
-
-.copyright{
-    border-top:1px solid #26334f;
-    margin-top:25px;
-    padding-top:18px;
-    color:#64748b;
-    font-size:13px;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:1000px){
-
-    .hero{
-        min-height:auto;
-        padding-top:60px;
-        padding-bottom:40px;
-    }
-
-    .hero-photo{
-        position:relative;
-        right:auto;
-        bottom:auto;
-        width:min(80vw,450px);
-        margin:45px auto 0;
-    }
-
-    .hero{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-
-    .mcq-grid{
-        grid-template-columns:repeat(3,1fr);
-    }
-
-    .intro-container{
-        grid-template-columns:1fr;
-    }
-}
-
-@media(max-width:700px){
-
-    .navbar{
-        padding:13px 5%;
-    }
-
-    .menu-btn{
-        display:block;
-    }
-
-    .nav-links{
-        display:none;
-        position:absolute;
-        top:62px;
-        left:0;
-        right:0;
-        background:#0a122d;
-        flex-direction:column;
-        padding:15px 5%;
-    }
-
-    .nav-links.active{
-        display:flex;
-    }
-
-    .nav-links a{
-        display:block;
-    }
-
-    .hero{
-        padding:55px 5% 35px;
-    }
-
-    .hero h1{
-        font-size:55px;
-    }
-
-    .hero p{
-        font-size:16px;
-    }
-
-    .mcq-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .feature-grid{
-        grid-template-columns:1fr;
-    }
-
-    .section{
-        padding:55px 5%;
-    }
-}
-
-@media(max-width:430px){
-
-    .mcq-grid{
-        grid-template-columns:1fr;
-    }
-
-    .hero h1{
-        font-size:47px;
-    }
-}
-    /* =========================
-   STUDENT OTR MOVING LINK
-========================= */
-
-.otr-marquee{
-    width:100%;
-    overflow:hidden;
-    background:#fff7ed;
-    border-bottom:1px solid #fed7aa;
-    padding:9px 0;
-    white-space:nowrap;
-}
-
-.otr-link{
-    display:inline-block;
-    color:#c2410c;
-    font-size:17px;
-    font-weight:700;
-    text-decoration:none;
-    animation:otrMoveLeft 12s linear infinite;
-}
-
-.otr-link:hover{
-    color:#1d4ed8;
-    text-decoration:underline;
-    animation-play-state:paused;
-}
-
-@keyframes otrMoveLeft{
-
-    from{
-        transform:translateX(100vw);
-    }
-
-    to{
-        transform:translateX(-100%);
-    }
-
-}
+:root{--navy:#101d3b;--navy2:#172b52;--blue:#2563eb;--cyan:#38bdf8;--ink:#172033;--muted:#64748b;--paper:#f4f7fc;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+button,a{font:inherit}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(16,29,59,.97);backdrop-filter:blur(12px);box-shadow:0 8px 28px #0b173022}
+.nav-wrap{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:1.35rem;font-weight:850;letter-spacing:.2px;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:#7dd3fc}
+.nav-links{display:flex;align-items:center;gap:5px;list-style:none;flex-wrap:wrap}
+.nav-links button{border:0;background:transparent;color:#dbeafe;padding:10px 13px;border-radius:999px;font-weight:650;cursor:pointer;transition:.2s}
+.nav-links button:hover,.nav-links button.active{background:#2563eb;color:white}
+.menu-toggle{display:none;border:1px solid #ffffff40;color:white;background:#ffffff12;border-radius:10px;padding:7px 12px;font-size:1.25rem}
+main{max-width:1200px;margin:auto;padding:26px 22px 60px}
+.announcement{display:flex;gap:12px;align-items:center;overflow:auto;white-space:nowrap;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:10px 14px;margin-bottom:22px;color:#9a3412}
+.announcement strong{flex:none}.announcement a{font-weight:700;text-decoration:none;color:#c2410c}.announcement a:hover{text-decoration:underline}
+.tab-panel{display:none;animation:fade .25s ease}.tab-panel.active{display:block}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(32px,6vw,76px);min-height:390px;background:radial-gradient(circle at 88% 15%,#38bdf844,transparent 26%),radial-gradient(circle at 8% 95%,#818cf844,transparent 30%),linear-gradient(125deg,#071329,#172554 58%,#312e81);color:white;display:flex;align-items:center}
+.hero-copy{max-width:720px;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #7dd3fc66;background:#7dd3fc18;border-radius:999px;color:#bae6fd;font-weight:700;font-size:.86rem;margin-bottom:18px}
+h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1.05;letter-spacing:-2px;margin-bottom:16px}
+h1 span{color:#7dd3fc}
+.hero p{max-width:660px;color:#dbeafe;font-size:1.08rem;margin-bottom:24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer}
+.btn-primary{background:#38bdf8;color:#082f49}.btn-light{border:1px solid #ffffff70;color:white;background:#ffffff0b}
+.hero-photo{position:absolute;right:5%;bottom:0;width:min(30%,300px);max-height:340px;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;border:4px solid #ffffff35;box-shadow:0 20px 55px #0005}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.stat,.panel-card,.resource-card,.profile-box{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #1725540a}
+.stat{padding:18px 20px}.stat strong{display:block;font-size:1.65rem;color:#1d4ed8}.stat span{color:var(--muted);font-size:.9rem}
+.section-heading{margin:34px 0 18px}.section-heading h2{font-size:1.75rem;color:#172554}.section-heading p{color:var(--muted)}
+.card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.link-card{display:block;position:relative;overflow:hidden;padding:22px 18px;text-decoration:none;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #1725540a;transition:.22s}
+.link-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#2563eb,#7c3aed,#06b6d4)}
+.link-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px #2563eb20;border-color:#bfdbfe}
+.card-icon{font-size:2rem;margin-bottom:8px}.link-card h3{color:#1d4ed8;font-size:1.05rem;margin-bottom:4px}.link-card p{color:var(--muted);font-size:.88rem}
+.content-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.panel-card{padding:26px}.panel-card h2,.panel-card h3{color:#172554;margin-bottom:12px}.panel-card p{color:#475569}
+.profile-row{padding:12px 0;border-bottom:1px solid var(--line)}.profile-row:last-child{border:0}.profile-row strong{display:block;color:#172554}.profile-row span{color:var(--muted)}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource-card{padding:24px}.resource-card .card-icon{font-size:1.9rem}.resource-card h3{color:#1e3a8a;margin-bottom:7px}.resource-card p{color:var(--muted);font-size:.92rem}
+.page-intro{padding:30px;border-radius:22px;background:linear-gradient(120deg,#eaf2ff,#f0f9ff);border:1px solid #dbeafe;margin-bottom:22px}.page-intro h2{font-size:2rem;color:#172554}.page-intro p{color:#475569}
+footer{background:#081126;color:white;text-align:center;padding:30px 18px}footer p{color:#a7b4ca}.footer-count{display:inline-flex;gap:8px;align-items:center;margin-top:12px;padding:8px 14px;border:1px solid #ffffff25;background:#ffffff0d;border-radius:999px;color:#dbeafe}.copyright{margin-top:18px;padding-top:15px;border-top:1px solid #26334f;color:#8290a8;font-size:.85rem}
+.small-note{font-size:.82rem;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.card-grid{grid-template-columns:repeat(3,1fr)}.hero-photo{width:26%;opacity:.85}.resource-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.nav-wrap{flex-wrap:wrap}.menu-toggle{display:block}.nav-links{display:none;flex-direction:column;align-items:stretch;width:100%;padding:8px 0 4px}.nav-links.open{display:flex}.nav-links button{text-align:left;width:100%}main{padding:16px 14px 42px}.hero{min-height:360px;padding:34px 24px}.hero-copy{max-width:100%}.hero-photo{display:none}.stats{grid-template-columns:1fr 1fr}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.link-card{padding:19px 14px}.content-grid,.resource-grid{grid-template-columns:1fr}.section-heading h2{font-size:1.5rem}}
+@media(max-width:390px){.card-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="#" aria-label="KantComputer home" onclick="showTab('home');return false">Kant<span>Computer</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><button class="active" data-tab="home">Home</button></li>
+        <li><button data-tab="mcq">MCQ Practice</button></li>
+        <li><button data-tab="class11">Class 11</button></li>
+        <li><button data-tab="games">Games</button></li>
+        <li><button data-tab="resources">Resources</button></li>
+        <li><button data-tab="about">About Me</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<!-- =========================
-     NAVIGATION
-========================= -->
+<main>
+  <div class="announcement">
+    <strong>📢 Latest:</strong>
+    <a href="Class_11_Computer_Science_Syllabus_2025_26_Hindi.html" target="_blank" rel="noopener">Class 11 Computer Science Syllabus</a>
+    <span>•</span>
+    <a href="class11_cpp_syllabus_hindi.html" target="_blank" rel="noopener">Class 11 C++ Syllabus</a>
+  </div>
 
-<nav class="navbar">
-
-    <a href="index.html" class="logo">
-        Kant<span>Computer</span>
-    </a>
-
-    <div class="menu-btn" onclick="toggleMenu()">☰</div>
-
-    <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#mcq">MCQ Practice</a></li>
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#resources">Resources</a></li>
-    </ul>
-
-</nav>
-
-
-<!-- =========================
-     HERO
-========================= -->
- <!-- =========================
-     STUDENT OTR
-========================= -->
-
-<div class="otr-marquee">
-<!--
-    <a
-        href="https://forms.gle/n7PiuhzNwntqievY8"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="otr-link"
-    >
-        🎓 Student OTR Registration
-    </a>
-     -->
-    <a
-        href="Class_11_Computer_Science_Syllabus_2025_26_Hindi.html"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="otr-link"
-    >
-        Class-11 [Computer Science Syllabus]
-    </a>
-
-    <a
-        href="class11_cpp_syllabus_hindi.html"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="otr-link"
-    >
-        Class-11 [Computer Science C++]
-    </a>
-
-</div>   
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <div class="badge">
-            💻 Computer Science Learning Platform
+  <section class="tab-panel active" id="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">💻 Computer Science Learning Platform</div>
+        <h1>Kant<span>Computer</span></h1>
+        <p>KantComputer शिक्षकों और विद्यार्थियों के बीच एक डिजिटल Bridge की तरह काम करता है, जो सीखने और सिखाने की प्रक्रिया को सरल, प्रभावी और रोचक बनाता है।</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#" onclick="showTab('mcq');return false">Start MCQ Practice →</a>
+          <a class="btn btn-light" href="#" onclick="showTab('about');return false">About Me</a>
         </div>
-
-        <h1>
-            Kant<span>Computer</span>
-        </h1>
-
-        <p>
-          KantComputer शिक्षकों और विद्यार्थियों के बीच एक डिजिटल Bridge की तरह काम करता है, जो सीखने और सिखाने की प्रक्रिया को सरल, प्रभावी और रोचक बनाता है।
-
-
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#mcq" class="btn btn-primary">
-                Start MCQ Practice →
-            </a>
-
-            <a href="#about" class="btn btn-outline">
-                About Me
-            </a>
-
-        </div>
-
+      </div>
+      <img class="hero-photo" src="ravi-kant.png" alt="Ravi Kant - Computer Science Teacher" onerror="this.style.display='none'">
     </div>
-
-
-    <div class="hero-photo">
-
-        <div class="photo-frame">
-
-            <!-- Keep this image in the same folder as index.html -->
-            <img
-                src="ravi-kant.png"
-                alt="Ravi Kant - Computer Science Teacher"
-            >
-
-        </div>
-
+    <div class="stats">
+      <div class="stat"><strong>18+</strong><span>Practice sets and activities</span></div>
+      <div class="stat"><strong>6</strong><span>Easy navigation tabs</span></div>
+      <div class="stat"><strong id="homeVisitorCount">—</strong><span>Total site visits</span></div>
     </div>
-
-</section>
-
-
-<!-- =========================
-     MCQ SECTION
-========================= -->
-
-<section class="section" id="mcq">
-
-    <div class="section-title">
-
-        <h2>📝 MCQ Practice</h2>
-
-        <p>
-            Select a question set and start your practice
-        </p>
-
+    <div class="section-heading"><h2>Explore KantComputer</h2><p>अपनी जरूरत के अनुसार learning section चुनें।</p></div>
+    <div class="card-grid">
+      <a class="link-card" href="#" onclick="showTab('mcq');return false"><div class="card-icon">📝</div><h3>MCQ Practice</h3><p>Computer, ICT, GK और अन्य विषयों के प्रश्न</p></a>
+      <a class="link-card" href="16_quiz.html"><div class="card-icon">⌨️</div><h3>C++ Programming</h3><p>C++ और programming quiz</p></a>
+      <a class="link-card" href="#" onclick="showTab('class11');return false"><div class="card-icon">📚</div><h3>Class 11</h3><p>सिलेबस और अध्ययन सामग्री</p></a>
+      <a class="link-card" href="#" onclick="showTab('games');return false"><div class="card-icon">🎮</div><h3>Educational Games</h3><p>सीखने के साथ अभ्यास और मनोरंजन</p></a>
     </div>
-
-
-    <div class="mcq-grid">
-
-
-        <!-- MCQ 1 -->
-
-        <a href="mcq1.html" class="mcq-card">
-
-            <div class="mcq-icon">💻</div>
-
-            <h3>MCQ - 1</h3>
-
-            <p>Computer Fundamentals</p>
-
-        </a>
-
-
-        <!-- MCQ 2 -->
-
-        <a href="mcq2.html" class="mcq-card">
-
-            <div class="mcq-icon">🧠</div>
-
-            <h3>MCQ - 2</h3>
-
-            <p>Cyber Security</p>
-
-        </a>
-
-
-        <!-- MCQ 3 -->
-
-        <a href="mcq3.html" class="mcq-card">
-
-            <div class="mcq-icon">🔢</div>
-
-            <h3>MCQ - 3</h3>
-
-            <p>Computer Short-Cuts</p>
-
-        </a>
-
-
-        <!-- MCQ 4 -->
-
-        <a href="Class_11_BSEB_Half_Yearly_Quiz1.html" class="mcq-card">
-
-            <div class="mcq-icon">🌐</div>
-
-            <h3>MCQ - 4</h3>
-
-            <p>Computer Basics</p>
-
-        </a>
-
-
-        <!-- MCQ 5 -->
-
-        <a href="KantComputer_Keyboard_MCQ_Certificate.html" class="mcq-card">
-
-            <div class="mcq-icon">🔐</div>
-
-            <h3>MCQ - 5</h3>
-
-            <p>Computer Keyboard</p>
-
-        </a>
-
-         <a href="FULL_FORM.HTML" class="mcq-card">
-
-            <div class="mcq-icon">📘</div>
-
-            <h3>MCQ - 6</h3>
-
-            <p>Computer Science – Full Forms</p>
-
-        </a>
-        </a>
-
-         <a href="Binary_Decimal.html.HTML" class="mcq-card">
-
-            <div class="mcq-icon">📘</div>
-
-            <h3>MCQ - 7</h3>
-
-            <p>Computer Science – Binary/Decimal</p>
-
-        </a>
-           <a href="Binary_Decimal_bseb01.HTML" class="mcq-card">
-
-            <div class="mcq-icon">📘</div>
-
-            <h3>MCQ - 8</h3>
-
-            <p>Computer Science – Binary/Decimal(BSEB)</p>
-
-        </a>
-
-         </a>
-           <a href="ict.HTML" class="mcq-card">
-
-            <div class="mcq-icon">📘</div>
-
-            <h3>MCQ - 9</h3>
-
-            <p>Computer Science – ICT</p>
-
-        </a>
-         </a>
-           <a href="gk01.html" class="mcq-card">
-
-            <div class="mcq-icon">📘</div>
-
-            <h3>MCQ - 10</h3>
-
-            <p>GK (सामान्य ज्ञान)</p>
-
-        </a>
-         </a>
-           <a href="game01.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>Game-01</h3>
-
-            <p>Timer Game</p>
-
-        </a>
-          <a href="game02.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>Game-02</h3>
-
-            <p>Timer Game</p>
-
-        </a>
-         <a href="hindi01.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 11</h3>
-
-            <p>Hindi</p>
-
-        </a>
-        <a href="english01.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 12</h3>
-
-            <p>ENGLISH</p>
-
-        </a>
-         <a href="geography01.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 13</h3>
-
-            <p>GEOGRAPHY</p>
-
-        </a>
-        <a href="history.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 14</h3>
-
-            <p>HISTORY</p>
-
-        </a>
-         <a href="ps01.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 15</h3>
-
-            <p>राजनीति विज्ञान</p>
-
-        </a>
-         <a href="16_quiz.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 16</h3>
-
-            <p>C++ Quiz</p>
-
-        </a>
-        <a href="17_mcq.html" class="mcq-card">
-
-            <div class="mcq-icon">🚀</div>
-
-            <h3>MCQ - 17</h3>
-
-            <p>C++ programming Quiz</p>
-
-        </a>
-          <a href="sentUp.html" class="mcq-card">
-
-            <div class="mcq-icon">📝</div>
-
-            <h3>MCQ - 18</h3>
-
-            <p>Practice Sent-Up</p>
-
-        </a>
-         <a href="music12.html" class="mcq-card">
-
-            <div class="mcq-icon">📝</div>
-
-            <h3>Music Questions</h3>
-
-            <p>Practice Sent-Up</p>
-
-        </a>
-         <a href="OTR.html" class="mcq-card">
-
-            <div class="mcq-icon">📝</div>
-
-            <h3>OTR</h3>
-
-            <p>OTR जमा नहीं करने वाले विद्यार्थियों की सूची</p>
-
-        </a>
-
-
-
-
-        <!--
-        =================================================
-        FUTURE MCQ BUTTONS
-
-        Copy the block below whenever you want to
-        add MCQ-6, MCQ-7, MCQ-8, etc.
-
-        <a href="mcq6.html" class="mcq-card">
-
-            <div class="mcq-icon">📘</div>
-
-            <h3>MCQ - 6</h3>
-
-            <p>New Question Set</p>
-
-        </a>
-
-        =================================================
-        -->
-
+  </section>
+
+  <section class="tab-panel" id="mcq">
+    <div class="page-intro"><h2>📝 MCQ Practice</h2><p>अपना question set चुनें और अभ्यास शुरू करें। सभी उपलब्ध पुराने page links नीचे सुरक्षित रखे गए हैं।</p></div>
+    <div class="card-grid">
+      <a class="link-card" href="mcq1.html"><div class="card-icon">💻</div><h3>MCQ - 1</h3><p>Computer Fundamentals</p></a>
+      <a class="link-card" href="mcq2.html"><div class="card-icon">🧠</div><h3>MCQ - 2</h3><p>Cyber Security</p></a>
+      <a class="link-card" href="mcq3.html"><div class="card-icon">🔢</div><h3>MCQ - 3</h3><p>Computer Short-Cuts</p></a>
+      <a class="link-card" href="Class_11_BSEB_Half_Yearly_Quiz1.html"><div class="card-icon">🌐</div><h3>MCQ - 4</h3><p>Computer Basics</p></a>
+      <a class="link-card" href="KantComputer_Keyboard_MCQ_Certificate.html"><div class="card-icon">🔐</div><h3>MCQ - 5</h3><p>Computer Keyboard</p></a>
+      <a class="link-card" href="FULL_FORM.HTML"><div class="card-icon">📘</div><h3>MCQ - 6</h3><p>Computer Science – Full Forms</p></a>
+      <a class="link-card" href="Binary_Decimal.html.HTML"><div class="card-icon">🔢</div><h3>MCQ - 7</h3><p>Computer Science – Binary/Decimal</p></a>
+      <a class="link-card" href="Binary_Decimal_bseb01.HTML"><div class="card-icon">📗</div><h3>MCQ - 8</h3><p>Computer Science – Binary/Decimal (BSEB)</p></a>
+      <a class="link-card" href="ict.HTML"><div class="card-icon">🌐</div><h3>MCQ - 9</h3><p>Computer Science – ICT</p></a>
+      <a class="link-card" href="gk01.html"><div class="card-icon">🧭</div><h3>MCQ - 10</h3><p>GK (सामान्य ज्ञान)</p></a>
+      <a class="link-card" href="hindi01.html"><div class="card-icon">📖</div><h3>MCQ - 11</h3><p>Hindi</p></a>
+      <a class="link-card" href="english01.html"><div class="card-icon">🔤</div><h3>MCQ - 12</h3><p>English</p></a>
+      <a class="link-card" href="geography01.html"><div class="card-icon">🌍</div><h3>MCQ - 13</h3><p>Geography</p></a>
+      <a class="link-card" href="history.html"><div class="card-icon">🏛️</div><h3>MCQ - 14</h3><p>History</p></a>
+      <a class="link-card" href="ps01.html"><div class="card-icon">⚖️</div><h3>MCQ - 15</h3><p>राजनीति विज्ञान</p></a>
+      <a class="link-card" href="16_quiz.html"><div class="card-icon">⌨️</div><h3>MCQ - 16</h3><p>C++ Quiz</p></a>
+      <a class="link-card" href="17_mcq.html"><div class="card-icon">💡</div><h3>MCQ - 17</h3><p>C++ Programming Quiz</p></a>
+      <a class="link-card" href="sentUp.html"><div class="card-icon">📝</div><h3>MCQ - 18</h3><p>Practice Sent-Up</p></a>
+      <a class="link-card" href="music12.html"><div class="card-icon">🎵</div><h3>Music Questions</h3><p>Practice Sent-Up</p></a>
+      <a class="link-card" href="OTR.html"><div class="card-icon">📋</div><h3>OTR</h3><p>OTR जमा नहीं करने वाले विद्यार्थियों की सूची</p></a>
     </div>
+  </section>
 
-</section>
-
-
-<!-- =========================
-     ABOUT ME
-========================= -->
-
-<section class="section intro" id="about">
-
-    <div class="intro-container">
-
-
-        <div class="intro-text">
-
-            <h2>
-                👨‍🏫 About Me
-            </h2>
-
-            <p>
-                I am Ravi Kant, a Computer Science teacher
-                working under the Government of Bihar.
-                Through KantComputer, I aim to provide
-                useful Computer Science learning resources,
-                interactive MCQs and easy-to-understand
-                educational content for students.
-            </p>
-
-        </div>
-
-
-        <div class="qualification-box">
-
-            <h3>
-                Professional Profile
-            </h3>
-
-
-            <div class="qualification">
-
-                <strong>नाम</strong>
-
-                <span>
-                    RAVI KANT
-                </span>
-
-            </div>
-
-
-            <div class="qualification">
-
-                <strong>पद</strong>
-
-                <span>
-                    PGT - Computer Science
-                </span>
-
-            </div>
-
-
-            <div class="qualification">
-
-                <strong>सेवा</strong>
-
-                <span>
-                    Bihar Government
-                </span>
-
-            </div>
-
-
-            <div class="qualification">
-
-                <strong>योग्यता</strong>
-
-                <span>
-                    M.Tech - Computer Science & Engineering
-                </span>
-
-            </div>
-
-
-            <div class="qualification">
-
-                <strong>स्नातक</strong>
-
-                <span>
-                    B.E - Computer Science & Engineering
-                </span>
-
-            </div>
-
-        </div>
-
+  <section class="tab-panel" id="class11">
+    <div class="page-intro"><h2>📚 Class 11 Computer Science</h2><p>कक्षा 11 के Computer Science syllabus और C++ learning pages तक जल्दी पहुँचें।</p></div>
+    <div class="card-grid">
+      <a class="link-card" href="Class_11_Computer_Science_Syllabus_2025_26_Hindi.html"><div class="card-icon">📘</div><h3>Computer Science Syllabus</h3><p>Class 11 syllabus in Hindi</p></a>
+      <a class="link-card" href="class11_cpp_syllabus_hindi.html"><div class="card-icon">💻</div><h3>C++ Programming</h3><p>Class 11 C++ syllabus in Hindi</p></a>
+      <a class="link-card" href="Class_11_BSEB_Half_Yearly_Quiz1.html"><div class="card-icon">📝</div><h3>Half-Yearly Quiz</h3><p>BSEB Class 11 practice quiz</p></a>
     </div>
+  </section>
 
-</section>
-
-
-<!-- =========================
-     RESOURCES
-========================= -->
-
-<section class="section" id="resources">
-
-    <div class="section-title">
-
-        <h2>🚀 Learning Resources</h2>
-
-        <p>
-            Learn • Practice • Improve
-        </p>
-
+  <section class="tab-panel" id="games">
+    <div class="page-intro"><h2>🎮 Educational Games</h2><p>अपनी practice को interactive बनाइए।</p></div>
+    <div class="card-grid">
+      <a class="link-card" href="game01.html"><div class="card-icon">⏱️</div><h3>Game - 01</h3><p>Timer Game</p></a>
+      <a class="link-card" href="game02.html"><div class="card-icon">🚀</div><h3>Game - 02</h3><p>Timer Game</p></a>
     </div>
+  </section>
 
-
-    <div class="feature-grid">
-
-
-        <div class="feature">
-
-            <div class="feature-icon">📝</div>
-
-            <h3>Interactive MCQs</h3>
-
-            <p>
-                Practice computer science questions
-                through interactive MCQ webpages.
-            </p>
-
-        </div>
-
-
-        <div class="feature">
-
-            <div class="feature-icon">💡</div>
-
-            <h3>Easy Learning</h3>
-
-            <p>
-                Concepts are presented in a simple
-                and student-friendly way.
-            </p>
-
-        </div>
-
-
-        <div class="feature">
-
-            <div class="feature-icon">🎯</div>
-
-            <h3>Exam Practice</h3>
-
-            <p>
-                Useful practice material for school
-                examinations and Computer Science learning.
-            </p>
-
-        </div>
-
-
+  <section class="tab-panel" id="resources">
+    <div class="page-intro"><h2>🚀 Learning Resources</h2><p>Learn • Practice • Improve</p></div>
+    <div class="resource-grid">
+      <div class="resource-card"><div class="card-icon">📝</div><h3>Interactive MCQs</h3><p>Practice computer science questions through interactive MCQ webpages.</p></div>
+      <div class="resource-card"><div class="card-icon">💡</div><h3>Easy Learning</h3><p>Concepts are presented in a simple and student-friendly way.</p></div>
+      <div class="resource-card"><div class="card-icon">🎯</div><h3>Exam Practice</h3><p>Useful practice material for school examinations and Computer Science learning.</p></div>
     </div>
+  </section>
 
-</section>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
+  <section class="tab-panel" id="about">
+    <div class="page-intro"><h2>👨‍🏫 About Me</h2><p>Meet the educator behind KantComputer.</p></div>
+    <div class="content-grid">
+      <div class="panel-card"><h2>Ravi Kant</h2><p>I am Ravi Kant, a Computer Science teacher working under the Government of Bihar. Through KantComputer, I aim to provide useful Computer Science learning resources, interactive MCQs and easy-to-understand educational content for students.</p></div>
+      <div class="panel-card profile-box">
+        <h3>Professional Profile</h3>
+        <div class="profile-row"><strong>नाम</strong><span>RAVI KANT</span></div>
+        <div class="profile-row"><strong>पद</strong><span>PGT - Computer Science</span></div>
+        <div class="profile-row"><strong>सेवा</strong><span>Bihar Government</span></div>
+        <div class="profile-row"><strong>योग्यता</strong><span>M.Tech - Computer Science &amp; Engineering</span></div>
+        <div class="profile-row"><strong>स्नातक</strong><span>B.E - Computer Science &amp; Engineering</span></div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-
-    <h2>KantComputer</h2>
-
-    <p>
-        Computer Science Learning & MCQ Practice
-    </p>
-
-    <div class="copyright">
-
-        © 2026 KantComputer | Created by Ravi Kant
-
-    </div>
-    <div class="visitor-counter">
-    👁️ Total Visitors: <span id="visitorCount">Loading...</span>
-    </div>
-
+  <h2>KantComputer</h2>
+  <p>Computer Science Learning &amp; MCQ Practice</p>
+  <div class="footer-count">👁️ Total Visitors: <strong id="visitorCount">Loading...</strong></div>
+  <div class="copyright">© 2026 KantComputer | Created by Ravi Kant</div>
 </footer>
 
-
 <script>
+const navLinks = document.getElementById('navLinks');
+const menuToggle = document.getElementById('menuToggle');
 
-function toggleMenu(){
-
-    document
-        .getElementById("navLinks")
-        .classList.toggle("active");
-
+function showTab(tabId){
+  document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === tabId));
+  document.querySelectorAll('[data-tab]').forEach(button => button.classList.toggle('active', button.dataset.tab === tabId));
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-document.querySelectorAll(".nav-links a").forEach(function(link){
-
-    link.addEventListener("click",function(){
-
-        document
-            .getElementById("navLinks")
-            .classList.remove("active");
-
-    });
-
+document.querySelectorAll('[data-tab]').forEach(button => {
+  button.addEventListener('click', () => showTab(button.dataset.tab));
 });
-    /* =====================================================
-   VISITOR COUNTER
-===================================================== */
-
-const visitorCountElement =
-    document.getElementById("visitorCount");
-
-const siteName = window.location.hostname;
-const pagePath = window.location.pathname || "/";
-
-/* Count this page view */
-fetch(
-    "https://page-views-api.ratneshc.com/api/v1/track?site=" +
-    encodeURIComponent(siteName) +
-    "&path=" +
-    encodeURIComponent(pagePath)
-)
-.catch(error => {
-    console.log("Visitor tracking error:", error);
+menuToggle.addEventListener('click', () => {
+  const opened = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(opened));
 });
 
-/* Get current visitor count */
-function updateVisitorCount(){
-
-    fetch(
-        "https://page-views-api.ratneshc.com/api/v1/views?site=" +
-        encodeURIComponent(siteName) +
-        "&path=" +
-        encodeURIComponent(pagePath)
-    )
-    .then(response => response.json())
-    .then(data => {
-
-        if(typeof data.views !== "undefined"){
-
-            visitorCountElement.textContent =
-                Number(data.views).toLocaleString("en-IN");
-
-        }
-        else{
-
-            visitorCountElement.textContent = "0";
-
-        }
-
-    })
-    .catch(error => {
-
-        console.log("Visitor count error:", error);
-
-        visitorCountElement.textContent =
-            "Unavailable";
-
-    });
-
-}
-
-/* Give tracking request a moment before reading count */
-setTimeout(updateVisitorCount, 500);
-    /* RESULT */
-
-    resultElement.className = "result";
-    resultElement.innerHTML = "";
-
-
-    if(checkedQuestions[currentQuestion]){
-
-        showResult(false);
-
-    }
-
+// Site-wide visitor counter. The "/" path is used so visits are counted for the whole site.
+(async function loadVisitorCount(){
+  const counter = document.getElementById('visitorCount');
+  const homeCounter = document.getElementById('homeVisitorCount');
+  const siteName = window.location.hostname;
+  if (!siteName || siteName === 'localhost' || siteName === '127.0.0.1') {
+    counter.textContent = 'Available after publishing';
+    homeCounter.textContent = '—';
+    return;
+  }
+  const base = 'https://page-views-api.ratneshc.com/api/v1/';
+  const params = '?site=' + encodeURIComponent(siteName) + '&path=%2F';
+  try {
+    await fetch(base + 'track' + params, {mode:'cors'});
+    // Allow the tracking request to be recorded before reading the total.
+    await new Promise(resolve => setTimeout(resolve, 500));
+    const response = await fetch(base + 'views' + params, {mode:'cors'});
+    if (!response.ok) throw new Error('Counter service unavailable');
+    const data = await response.json();
+    const total = Number(data.views);
+    if (!Number.isFinite(total)) throw new Error('Invalid counter response');
+    const formatted = total.toLocaleString('en-IN');
+    counter.textContent = formatted;
+    homeCounter.textContent = formatted;
+  } catch (error) {
+    counter.textContent = 'Unavailable';
+    homeCounter.textContent = '—';
+    console.error('Visitor counter error:', error);
+  }
+})();
 </script>
-
 </body>
 </html>
