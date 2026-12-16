@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KantComputer | Logic Gates Notes – Class XI–XII</title>
+<style>
+:root{--ink:#172554;--blue:#4338ca;--purple:#6d28d9;--bg:#f5f7ff;--card:#fff;--muted:#64748b;--line:#dbe3f2;--green:#15803d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#1e293b;font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#312e81,#6d28d9);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:7px 0 0;color:#ede9fe}
+.topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:9px 12px;display:flex;gap:8px;overflow-x:auto}
+.topbar a{white-space:nowrap;text-decoration:none;color:#3730a3;background:#eef2ff;padding:7px 12px;border-radius:20px;font-size:.9rem}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #1e1b4b0a}
+h2{color:#312e81;margin:0 0 12px;border-bottom:2px solid #e0e7ff;padding-bottom:8px}
+h3{color:#4338ca;margin:14px 0 6px}
+.note{background:#eef2ff;border-left:4px solid #6366f1;padding:12px 14px;border-radius:8px;margin:12px 0}
+.tip{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 13px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.gate{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}
+.gate h3{margin-top:0}.diagram{width:100%;height:125px;background:#fafaff;border-radius:10px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid #cbd5e1;text-align:center;padding:7px}
+th{background:#eef2ff;color:#312e81}tr:nth-child(even) td{background:#fafbff}
+.expr{font-family:Arial,sans-serif;font-weight:bold;color:#6d28d9;background:#f5f3ff;padding:5px 9px;border-radius:6px;display:inline-block}
+.small{color:var(--muted);font-size:.92rem}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+button,select{border:0;border-radius:9px;padding:9px 13px;background:#4338ca;color:white;cursor:pointer;font:inherit}
+button.secondary{background:#e0e7ff;color:#312e81}button:hover{filter:brightness(.95)}
+select{background:#eef2ff;color:#312e81;border:1px solid #c7d2fe}
+.output{font-size:1.2rem;font-weight:bold;padding:10px 14px;border-radius:9px;background:#f0fdf4;color:#166534}
+footer{text-align:center;padding:24px;background:#1e1b4b;color:#e0e7ff;margin-top:35px}
+footer strong{color:#fff}
+section{scroll-margin-top:70px}
+@media print{.topbar,.controls button,.no-print{display:none!important}body{background:white}.card,.hero{box-shadow:none;break-inside:avoid}header{background:#312e81!important;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<h1>Logic Gates – लॉजिक गेट्स</h1>
+<p>Class XI–XII | Computer Science | सरल हिंदी नोट्स, Logic Diagrams एवं Truth Tables</p>
+<p><strong>KantComputer</strong> · Learn • Understand • Practice</p>
+</header>
+<nav class="topbar">
+<a href="#intro">परिचय</a><a href="#gates">सभी Gates</a><a href="#truth">Truth Table</a><a href="#universal">Universal Gates</a><a href="#boolean">Boolean Algebra</a><a href="#demorgan">De Morgan</a><a href="#adder">Adders</a><a href="#practice">MCQ</a>
+</nav>
+<main>
+<section id="intro" class="hero">
+<h2>1. Logic Gates का परिचय</h2>
+<p><b>Logic Gate</b> एक electronic digital circuit है, जो एक या अधिक Binary Inputs (0 और 1) लेकर एक Binary Output देता है। कंप्यूटर के CPU, memory और digital devices में Logic Gates का उपयोग होता है।</p>
+<div class="note"><b>Binary Logic:</b> 0 का अर्थ LOW / OFF / False और 1 का अर्थ HIGH / ON / True माना जाता है। वास्तविक voltage स्तर circuit के अनुसार अलग हो सकता है।</div>
+<h3>मुख्य शब्द (Key Terms)</h3>
+<ul><li><b>Input:</b> गेट को दिया गया signal – A, B आदि।</li><li><b>Output:</b> गेट से प्राप्त परिणाम – Y या F।</li><li><b>Boolean Expression:</b> Logic को गणितीय रूप में लिखना।</li><li><b>Truth Table:</b> सभी संभावित input combinations और उनके outputs की तालिका।</li></ul>
+<p class="tip">यदि किसी circuit में n inputs हैं, तो कुल input combinations = <b>2ⁿ</b> होंगे। जैसे 2 inputs के लिए 2² = 4 rows।</p>
+</section>
+
+<section id="gates" class="card">
+<h2>2. सभी प्रमुख Logic Gates</h2>
+<p>नीचे दिए गए diagrams सरल functional diagrams हैं। Gate के नाम, Boolean expression और Truth Table को साथ पढ़ें।</p>
+<div class="grid" id="gateCards"></div>
+</section>
+
+<section id="truth" class="card">
+<h2>3. सभी दो-इनपुट Gates की संयुक्त Truth Table</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<h3>Interactive Gate Simulator</h3>
+<p>Gate चुनें और A, B के input बदलकर output देखें।</p>
+<div class="controls">
+<label for="gateSelect">Gate:</label><select id="gateSelect"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option><option>XNOR</option></select>
+<label for="inputA">A:</label><select id="inputA"><option value="0">0</option><option value="1">1</option></select>
+<label for="inputB">B:</label><select id="inputB"><option value="0">0</option><option value="1">1</option></select>
+<span class="output" id="simOutput">Output Y = 0</span>
+</div>
+<p class="small" id="simExplain" aria-live="polite"></p>
+</section>
+
+<section id="universal" class="card">
+<h2>4. Universal Gates – NAND और NOR</h2>
+<p>ऐसे Logic Gates जिनकी सहायता से अन्य सभी basic gates बनाए जा सकते हैं, <b>Universal Gates</b> कहलाते हैं। NAND और NOR दोनों Universal Gates हैं।</p>
+<div class="grid">
+<div class="gate"><h3>NAND से NOT</h3><p>दोनों inputs को A से जोड़ें।</p><p class="expr">Y = (A · A)' = A'</p><svg class="diagram" viewBox="0 0 320 125"><path d="M20 42 H105 M20 82 H105 M105 42 V82 M105 62 H145" stroke="#334155" stroke-width="2.5" fill="none"/><path d="M145 25 H185 Q230 25 230 62 Q230 99 185 99 H145 Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/><circle cx="239" cy="62" r="7" fill="white" stroke="#6d28d9" stroke-width="2.5"/><path d="M246 62 H295" stroke="#334155" stroke-width="2.5"/><text x="10" y="30" font-size="12">A</text><text x="265" y="50" font-size="12">Y = A'</text><text x="176" y="66" font-size="12">AND</text></svg></div>
+<div class="gate"><h3>NOR से NOT</h3><p>दोनों inputs को A से जोड़ें।</p><p class="expr">Y = (A + A)' = A'</p><svg class="diagram" viewBox="0 0 320 125"><path d="M20 42 H100 M20 82 H100 M100 42 V82 M100 62 H135" stroke="#334155" stroke-width="2.5" fill="none"/><path d="M135 25 Q190 25 225 62 Q190 99 135 99 Q160 62 135 25Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/><circle cx="232" cy="62" r="7" fill="white" stroke="#6d28d9" stroke-width="2.5"/><path d="M239 62 H295" stroke="#334155" stroke-width="2.5"/><text x="10" y="30" font-size="12">A</text><text x="258" y="50" font-size="12">Y = A'</text><text x="170" y="66" font-size="12">OR</text></svg></div>
+</div>
+<div class="note"><b>याद रखें:</b> NAND या NOR में दोनों inputs को एक ही signal से जोड़ने पर NOT operation प्राप्त किया जा सकता है।</div>
+<h3>Universal Gate क्यों?</h3><p>क्योंकि केवल NAND gates या केवल NOR gates का उपयोग करके किसी भी Boolean function को implement किया जा सकता है।</p>
+</section>
+
+<section id="boolean" class="card">
+<h2>5. Boolean Algebra के महत्वपूर्ण नियम</h2>
+<p>Boolean Algebra में variables के मान केवल 0 या 1 होते हैं। यहाँ (+) का अर्थ OR, (·) का अर्थ AND और (') का अर्थ NOT है।</p>
+<table><thead><tr><th>नियम</th><th>Boolean Expression</th><th>अर्थ</th></tr></thead><tbody>
+<tr><td>Identity Law</td><td>A + 0 = A</td><td>OR में 0 जोड़ने पर A</td></tr>
+<tr><td>Identity Law</td><td>A · 1 = A</td><td>AND में 1 लगाने पर A</td></tr>
+<tr><td>Null / Domination</td><td>A + 1 = 1</td><td>OR में 1 होने पर output 1</td></tr>
+<tr><td>Null / Domination</td><td>A · 0 = 0</td><td>AND में 0 होने पर output 0</td></tr>
+<tr><td>Idempotent</td><td>A + A = A</td><td>एक ही input का OR</td></tr>
+<tr><td>Idempotent</td><td>A · A = A</td><td>एक ही input का AND</td></tr>
+<tr><td>Complement</td><td>A + A' = 1</td><td>Input या उसका उल्टा</td></tr>
+<tr><td>Complement</td><td>A · A' = 0</td><td>दोनों एक साथ 1 नहीं</td></tr>
+<tr><td>Double Negation</td><td>(A')' = A</td><td>दो बार NOT करने पर मूल मान</td></tr>
+<tr><td>Commutative</td><td>A + B = B + A</td><td>क्रम बदलने से परिणाम नहीं बदलता</td></tr>
+<tr><td>Commutative</td><td>A · B = B · A</td><td>क्रम बदलने से परिणाम नहीं बदलता</td></tr>
+<tr><td>Distributive</td><td>A(B + C) = AB + AC</td><td>वितरण नियम</td></tr>
+</tbody></table>
+</section>
+
+<section id="demorgan" class="card">
+<h2>6. De Morgan's Theorems</h2>
+<p>De Morgan's Theorems Boolean Algebra के दो महत्वपूर्ण नियम हैं। इनका उपयोग Boolean expressions को सरल बनाने और circuits बदलने में किया जाता है।</p>
+<div class="note"><h3>पहला नियम (First Theorem)</h3><p class="expr">(A · B)' = A' + B'</p><p>AND के complement को individual complements के OR के रूप में लिखा जा सकता है।</p></div>
+<div class="note"><h3>दूसरा नियम (Second Theorem)</h3><p class="expr">(A + B)' = A' · B'</p><p>OR के complement को individual complements के AND के रूप में लिखा जा सकता है।</p></div>
+<p class="tip"><b>याद रखने की ट्रिक:</b> पूरी expression पर NOT लगाने पर AND और OR आपस में बदल जाते हैं तथा प्रत्येक variable पर NOT लग जाता है।</p>
+</section>
+
+<section id="adder" class="card">
+<h2>7. Half Adder और Full Adder</h2>
+<h3>Half Adder</h3>
+<p>Half Adder एक combinational circuit है जो दो single-bit binary numbers को जोड़ता है। इसके दो outputs होते हैं – Sum (S) और Carry (C)।</p>
+<p class="expr">Sum = A ⊕ B</p> <p class="expr">Carry = A · B</p>
+<table><thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<svg class="diagram" viewBox="0 0 500 135"><path d="M20 35 H145 M20 95 H145 M145 35 L175 35 M145 95 L175 95" stroke="#334155" stroke-width="2.5" fill="none"/><rect x="175" y="15" width="120" height="45" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/><text x="205" y="43" font-size="15">XOR Gate</text><rect x="175" y="75" width="120" height="45" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="211" y="103" font-size="15">AND Gate</text><path d="M295 37 H380 M295 97 H380" stroke="#334155" stroke-width="2.5"/><text x="15" y="22" font-size="13">A</text><text x="15" y="83" font-size="13">B</text><text x="390" y="42" font-size="14">Sum</text><text x="390" y="102" font-size="14">Carry</text></svg>
+<h3>Full Adder</h3>
+<p>Full Adder तीन inputs – A, B और Carry Input (Cin) – को जोड़ता है। इसके outputs Sum और Carry Output (Cout) होते हैं।</p>
+<p class="expr">Sum = A ⊕ B ⊕ Cin</p> <p class="expr">Cout = AB + ACin + BCin</p>
+<table><thead><tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Cout</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</section>
+
+<section class="card">
+<h2>8. Logic Gates के उपयोग (Applications)</h2>
+<ul><li>Computer के CPU और Arithmetic Logic Unit (ALU) में।</li><li>Digital clocks, calculators और electronic control systems में।</li><li>Memory और data processing circuits में।</li><li>Adder, comparator और decision-making circuits में।</li><li>Communication systems में error detection तथा parity checking के लिए XOR का उपयोग।</li></ul>
+</section>
+
+<section id="practice" class="card">
+<h2>9. महत्वपूर्ण MCQ Practice</h2>
+<div id="quizBox"></div>
+<div class="controls"><button onclick="checkQuiz()">उत्तर जाँचें</button><button class="secondary" onclick="resetQuiz()">फिर से प्रयास करें</button><span id="quizResult" aria-live="polite"></span></div>
+</section>
+<section class="card">
+<h2>10. परीक्षा के लिए महत्वपूर्ण बातें</h2>
+<ol><li>AND का output 1 केवल तब होता है जब सभी inputs 1 हों।</li><li>OR का output 1 तब होता है जब कम-से-कम एक input 1 हो।</li><li>NOT एक single-input gate है।</li><li>NAND = NOT + AND तथा NOR = NOT + OR।</li><li>XOR का output inputs अलग होने पर 1 होता है।</li><li>XNOR का output inputs समान होने पर 1 होता है।</li><li>NAND और NOR Universal Gates हैं।</li><li>n inputs की Truth Table में 2ⁿ rows होती हैं।</li></ol>
+<div class="tip"><b>Study Tip:</b> हर Logic Gate के लिए उसका diagram, Boolean Expression और Truth Table साथ-साथ याद करें।</div>
+</section>
+<p class="small">संदर्भ हेतु: IIT Bombay Computer Science lecture notes तथा eGyanKosh के Digital Logic notes के अनुरूप मूल truth-table अवधारणाएँ।</p>
+</main>
+<footer><strong>KantComputer</strong><br>Computer Science Learning Resources<br>Prepared by: Ravi Kant | School Teacher (11–12), Computer Science<br>© 2026 · For educational use</footer>
+<script>
+const gates=[
+{name:"AND Gate",expr:"Y = A · B",rule:"Output 1 तभी जब दोनों inputs 1 हों।",type:"AND",use:"दो शर्तें एक साथ पूरी होने पर काम करना।"},
+{name:"OR Gate",expr:"Y = A + B",rule:"कम-से-कम एक input 1 हो तो output 1।",type:"OR",use:"कई विकल्पों में से कोई एक सक्रिय होना।"},
+{name:"NOT Gate",expr:"Y = A′",rule:"Input का उल्टा output देता है।",type:"NOT",use:"Signal को invert करना।"},
+{name:"NAND Gate",expr:"Y = (A · B)′",rule:"AND का उल्टा; केवल 1,1 पर output 0।",type:"NAND",use:"Universal gate के रूप में।"},
+{name:"NOR Gate",expr:"Y = (A + B)′",rule:"OR का उल्टा; केवल 0,0 पर output 1।",type:"NOR",use:"Universal gate के रूप में।"},
+{name:"XOR Gate",expr:"Y = A ⊕ B = A′B + AB′",rule:"दोनों inputs अलग हों तो output 1।",type:"XOR",use:"Adder और parity checking में।"},
+{name:"XNOR Gate",expr:"Y = (A ⊕ B)′",rule:"दोनों inputs समान हों तो output 1।",type:"XNOR",use:"Equality comparator में।"},
+{name:"Buffer Gate",expr:"Y = A",rule:"Input को बिना बदले output देता है।",type:"BUFFER",use:"Signal को मजबूत/अलग stage में देने के लिए।"}
+];
+function svgFor(type){
+let label=type==="BUFFER"?"BUFFER":type;
+let shape="";
+if(type==="NOT") shape='<path d="M125 22 L125 98 L205 60 Z" />';
+else if(type==="AND"||type==="NAND") shape='<path d="M115 22 H155 A38 38 0 0 1 155 98 H115 Z"/>';
+else if(type==="OR"||type==="NOR"||type==="XOR"||type==="XNOR") shape='<path d="M115 22 Q150 60 115 98 Q175 98 215 60 Q175 22 115 22 Z"/>';
+else shape='<path d="M115 22 L115 98 L210 60 Z"/>';
+let extra=(type==="XOR"||type==="XNOR")?'<path d="M100 22 Q135 60 100 98" />':"";
+let bubble=["NAND","NOR","XNOR","NOT"].includes(type)?'<circle cx="222" cy="60" r="7" fill="#fafaff"/>':"";
+let outX=["NAND","NOR","XNOR","NOT"].includes(type)?230:215;
+let inp=type==="NOT"||type==="BUFFER"?'<path d="M20 60 H115"/><text x="10" y="48">A</text>':'<path d="M20 40 H115 M20 80 H115"/><text x="10" y="30">A</text><text x="10" y="72">B</text>';
+return `<svg class="diagram" viewBox="0 0 320 120"><g fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5" stroke-linejoin="round">${shape}${extra}${bubble}</g><g stroke="#334155" stroke-width="2.5" fill="none">${inp}<path d="M${outX} 60 H295"/></g><g fill="#334155" font-size="13"><text x="265" y="48">Y</text><text x="145" y="65" fill="#4338ca">${label}</text></g></svg>`;
+}
+function truth(type){
+let rows=type==="NOT"||type==="BUFFER"?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+let val=(a,b)=>({AND:a&b,OR:a|b,NAND:1-(a&b),NOR:1-(a|b),XOR:a^b,XNOR:1-(a^b),NOT:1-a,BUFFER:a})[type];
+return `<table><thead><tr>${type==="NOT"||type==="BUFFER"?"<th>A</th>":"<th>A</th><th>B</th>"}<th>Y</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}<td><b>${val(r[0],r[1]??0)}</b></td></tr>`).join("")}</tbody></table>`;
+}
+document.getElementById("gateCards").innerHTML=gates.map(g=>`<article class="gate"><h3>${g.name}</h3>${svgFor(g.type)}<p class="expr">${g.expr}</p><p>${g.rule}</p><p class="small"><b>उपयोग:</b> ${g.use}</p>${truth(g.type)}</article>`).join("");
+function sim(){let t=document.getElementById("gateSelect").value,a=+document.getElementById("inputA").value,b=+document.getElementById("inputB").value;let y=({AND:a&b,OR:a|b,NAND:1-(a&b),NOR:1-(a|b),XOR:a^b,XNOR:1-(a^b)})[t];document.getElementById("simOutput").textContent="Output Y = "+y;document.getElementById("simExplain").textContent=`A = ${a}, B = ${b}; ${t} Gate का output ${y} है।`;}
+["gateSelect","inputA","inputB"].forEach(id=>document.getElementById(id).addEventListener("change",sim));sim();
+const questions=[
+["किस Gate का output 1 तभी होता है जब दोनों inputs 1 हों?",["OR","AND","XOR","NOR"],1],
+["किस Gate को Universal Gate कहा जाता है?",["केवल AND","केवल NOT","NAND और NOR","केवल XOR"],2],
+["NOT Gate में कितने inputs होते हैं?",["एक","दो","तीन","चार"],0],
+["XOR Gate का output 1 कब होता है?",["Inputs समान हों","Inputs अलग हों","दोनों 0 हों","दोनों 1 हों"],1],
+["दो inputs के लिए Truth Table में कितनी rows होंगी?",["2","3","4","8"],2],
+["XNOR Gate का output 1 कब होता है?",["Inputs अलग हों","Inputs समान हों","A हमेशा 0 हो","B हमेशा 1 हो"],1],
+["Half Adder का Sum किस Gate से प्राप्त होता है?",["AND","OR","XOR","NOR"],2]
+];
+document.getElementById("quizBox").innerHTML=questions.map((q,i)=>`<div class="gate"><b>Q${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label style="display:block;padding:3px"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div>`).join("");
+function checkQuiz(){let score=0,done=0;questions.forEach((q,i)=>{let x=document.querySelector(`input[name=q${i}]:checked`);if(x){done++;if(+x.value===q[2])score++;}});document.getElementById("quizResult").textContent=`आपका स्कोर: ${score}/${questions.length} (उत्तर दिए: ${done})`;}
+function resetQuiz(){document.querySelectorAll('#quizBox input').forEach(x=>x.checked=false);document.getElementById("quizResult").textContent="";}
+</script>
+</body></html>
